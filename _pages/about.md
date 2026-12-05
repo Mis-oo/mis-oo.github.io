@@ -21,10 +21,8 @@ announcements:
 latest_posts:
   enabled: false
 ---
-
-I'm an Electrical and Electronics Engineering undergraduate at **Kathmandu University School of Engineering** (GPA 3.4/4.0), focused on **power systems, embedded hardware, control engineering, and renewable energy**.
-
-Alongside my coursework, I organize technical conferences with **ICT Foundation Nepal** (including the Digital Nepal Conclave and IEEE ICTP 2026) and previously led audio-visual production for Kathmandu University's Department of Electrical and Electronics Engineering.
+This is my work in progress portfolio.
+I'm an Electrical and Electronics Engineering undergraduate at **Kathmandu University School of Engineering**, focused on **power systems, embedded hardware, control engineering, and renewable energy**.
 
 ### Current Research
 **Development & Analysis of PMU for Secondary Distribution Networks** *(Nov 2026 – Present)*  
