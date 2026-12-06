@@ -2,15 +2,16 @@
 layout: about
 title: about
 permalink: /
-subtitle: B.E. Electrical & Electronics Engineering • Kathmandu University
+subtitle: B.E. Electrical & Electronics Engineering Student • Kathmandu University
 
 profile:
   align: right
   image: prof_pic.jpg
   image_circular: false
   more_info: >
+    <p class="mono-tag">Mison Gautam</p>  
     <p class="mono-tag">Lalitpur, Nepal</p>
-    <p class="mono-tag">Class of 2027 • Open to Internships</p>
+    <p class="mono-tag">Open for a talk • Looking For Opportunities</p>
 
 selected_papers: false
 social: true
@@ -22,7 +23,7 @@ latest_posts:
   enabled: false
 ---
 This is my work in progress portfolio.
-I'm an Electrical and Electronics Engineering undergraduate at **Kathmandu University School of Engineering**, focused on **power systems, embedded hardware, control engineering, and renewable energy**.
+Hello, I'm an Electrical and Electronics Engineering undergraduate at **Kathmandu University School of Engineering**, focused on **power systems, embedded hardware, control engineering, and renewable energy**.
 
 ### Current Research
 **Development & Analysis of PMU for Secondary Distribution Networks** *(Nov 2026 – Present)*  
