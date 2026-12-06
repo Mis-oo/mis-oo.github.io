@@ -9,8 +9,8 @@ profile:
   image: prof_pic.jpg
   image_circular: false
   more_info: >
-    <p class="mono-tag">Mison Gautam</p>  
-    <p class="mono-tag">Lalitpur, Nepal</p>
+    <p class="mono-tag">Mison Gautam</p>
+    <p class="mono-tag">• Lalitpur, Nepal</p>
     <p class="mono-tag">Open for a talk • Looking For Opportunities</p>
 
 selected_papers: false
