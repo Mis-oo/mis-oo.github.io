@@ -21,10 +21,6 @@ type DocumentWithTransitions = Document & {
   startViewTransition?: (update: () => void) => ViewTransitionLike;
 };
 
-function prefersReducedMotion(): boolean {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
 function readTheme(): Theme {
   if (typeof document === 'undefined') return 'light';
   return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
@@ -73,11 +69,6 @@ export function useTheme() {
         root.style.colorScheme = next;
         flushSync(() => setTheme(next));
       };
-
-      if (prefersReducedMotion()) {
-        apply();
-        return;
-      }
 
       const viewDocument = document as DocumentWithTransitions;
       const startViewTransition = viewDocument.startViewTransition;
@@ -142,8 +133,7 @@ export function useReveal<T extends HTMLElement>(): RefObject<T | null> {
     const element = ref.current;
     if (!element) return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    if (!('IntersectionObserver' in window)) {
       element.dataset.revealed = 'true';
       return;
     }

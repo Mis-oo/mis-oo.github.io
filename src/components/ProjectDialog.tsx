@@ -103,11 +103,6 @@ export function ProjectDialog({ project, onClose, onNavigate }: ProjectDialogPro
     if (closingRef.current) return;
     closingRef.current = true;
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      finishClose();
-      return;
-    }
-
     setClosing(true);
     // Safety net in case the exit animation does not fire.
     closeTimerRef.current = window.setTimeout(finishClose, 320);

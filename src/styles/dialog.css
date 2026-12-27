@@ -662,13 +662,3 @@ a.project-link:hover {
     padding: 15px 14px 15px 16px;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .project-dialog__panel,
-  .case-dialog.is-closing .project-dialog__panel,
-  .case-dialog::backdrop,
-  .case-dialog.is-closing::backdrop,
-  .project > * {
-    animation: none !important;
-  }
-}
