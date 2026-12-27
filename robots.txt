@@ -1,4 +1,4 @@
 User-agent: *
-Disallow:
+Allow: /
 
-Sitemap: mis-oo.github.io/sitemap.xml
+Sitemap: https://mis-oo.github.io/sitemap.xml
