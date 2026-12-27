@@ -5,7 +5,7 @@ const SIGNAL_STEPS = [
   {
     number: '01',
     phase: 'Sense',
-    title: 'Smoke on the edge',
+    title: 'Smoke Detection',
     text: 'YOLOv8n on a Raspberry Pi 4 with a rotating camera.',
   },
   {
@@ -18,7 +18,7 @@ const SIGNAL_STEPS = [
     number: '03',
     phase: 'Decide',
     title: 'Dashboard alert',
-    text: 'Supabase logging and a web dashboard, in 5–6 s per event.',
+    text: 'Supabase logging and a web dashboard, reporting under 6s per event.',
   },
 ] as const;
 
@@ -38,18 +38,18 @@ export function Hero() {
           </h1>
 
           <p className="hero__statement">
-            I work where physical signals become <em>useful decisions.</em>
+            I want to explore how digital signals become <em>useful decisions.</em>
           </p>
 
           <p className="hero__lede">
             Electrical and Electronics Engineering student at Kathmandu University School of
-            Engineering, expected 2027. I build and analyze systems across power, embedded devices,
+            Engineering. I build and analyze systems across power, embedded devices,
             computer vision, and signal processing.
           </p>
 
           <div className="hero__actions">
             <a className="btn" href="#work">
-              Explore engineering work
+              Explore My Work
               <span className="btn__icon" aria-hidden="true">
                 <Icon name="arrow-down" size={17} />
               </span>
