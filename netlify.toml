@@ -1,0 +1,9 @@
+# Netlify configuration
+# Connect this repository for automatic builds, or drag dist/ into Netlify Drop.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

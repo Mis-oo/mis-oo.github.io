@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e2023" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found — Mison Gautam</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0e2023;
+        --text: #eff6f3;
+        --muted: #a9beb9;
+        --accent: #77d9cc;
+        --amber: #f0b45e;
+        --line: rgba(239, 246, 243, 0.18);
+        --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+        --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        padding: 32px 24px;
+        background:
+          linear-gradient(rgba(239, 246, 243, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(239, 246, 243, 0.05) 1px, transparent 1px),
+          radial-gradient(ellipse 55% 55% at 84% 20%, rgba(119, 217, 204, 0.2), transparent 70%),
+          var(--bg);
+        background-size: 56px 56px, 56px 56px, auto, auto;
+        color: var(--text);
+        font-family: var(--sans);
+        line-height: 1.6;
+      }
+      main { position: relative; width: min(100%, 940px); }
+      .eyebrow {
+        margin: 0 0 22px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.04em;
+      }
+      .eyebrow span { color: var(--accent); }
+      h1 {
+        margin: 0;
+        font-size: clamp(3.4rem, 11vw, 8rem);
+        font-weight: 600;
+        line-height: 0.9;
+        letter-spacing: -0.06em;
+      }
+      h1 em { color: var(--accent); font-family: var(--serif); font-weight: 400; }
+      p.lede {
+        max-width: 38ch;
+        margin: 28px 0 0;
+        color: var(--muted);
+        font-size: clamp(1rem, 1.6vw, 1.2rem);
+      }
+      .actions { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-top: 32px; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 50px;
+        padding: 0 22px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #0b181b;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.2s ease;
+      }
+      .btn:hover { background: #8de4d8; }
+      .link {
+        color: var(--text);
+        text-decoration: underline;
+        text-decoration-color: var(--amber);
+        text-underline-offset: 5px;
+      }
+      .link:hover { color: var(--accent); }
+      .mark {
+        position: absolute;
+        right: 0;
+        bottom: -0.36em;
+        z-index: -1;
+        color: rgba(239, 246, 243, 0.05);
+        font-size: clamp(10rem, 34vw, 26rem);
+        font-weight: 700;
+        letter-spacing: -0.08em;
+        line-height: 0.8;
+        pointer-events: none;
+        user-select: none;
+      }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="mark" aria-hidden="true">MG</span>
+      <p class="eyebrow"><span>404</span> / Signal lost</p>
+      <h1>This page is <em>off the map.</em></h1>
+      <p class="lede">The link may be old, or the page moved. The engineering work is one step back.</p>
+      <div class="actions">
+        <a class="btn" href="/">Back to the portfolio</a>
+        <a class="link" href="mailto:misogautam015@gmail.com">misogautam015@gmail.com</a>
+      </div>
+    </main>
+  </body>
+</html>

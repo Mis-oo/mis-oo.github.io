@@ -1,0 +1,225 @@
+import { useEffect, useRef } from 'react';
+import type { MouseEvent } from 'react';
+
+import { projects } from '../data/portfolio';
+import type { Project } from '../data/portfolio';
+import { Icon } from './Icon';
+import { ProjectDiagram } from './ProjectDiagram';
+
+interface ProjectDialogProps {
+  project: Project;
+  onClose: () => void;
+  onNavigate: (slug: string) => void;
+}
+
+interface LinkSlotProps {
+  icon: 'code' | 'folder';
+  label: string;
+  href: string;
+  pendingText: string;
+}
+
+function ProjectLinkSlot({ icon, label, href, pendingText }: LinkSlotProps) {
+  if (href) {
+    return (
+      <a className="project-link" href={href} target="_blank" rel="noopener noreferrer">
+        <span className="project-link__icon" aria-hidden="true">
+          <Icon name={icon} size={17} />
+        </span>
+        <span className="project-link__text">
+          <strong>{label}</strong>
+          <span>Open link</span>
+        </span>
+        <Icon name="arrow-up-right" size={16} />
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    );
+  }
+
+  return (
+    <div className="project-link project-link--pending">
+      <span className="project-link__icon" aria-hidden="true">
+        <Icon name={icon} size={17} />
+      </span>
+      <span className="project-link__text">
+        <strong>{label}</strong>
+        <span>{pendingText}</span>
+      </span>
+      <span className="project-link__status">To add</span>
+    </div>
+  );
+}
+
+export function ProjectDialog({ project, onClose, onNavigate }: ProjectDialogProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  const index = projects.findIndex((item) => item.slug === project.slug);
+  const nextProject = projects[(index + 1) % projects.length];
+  const titleId = `project-title-${project.slug}`;
+  const workId = `project-work-${project.slug}`;
+  const numbersId = `project-numbers-${project.slug}`;
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (!dialog.open) dialog.showModal();
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, []);
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: 0 });
+    closeRef.current?.focus();
+  }, [project.slug]);
+
+  const handleBackdropClick = (event: MouseEvent<HTMLDialogElement>) => {
+    if (event.target === dialogRef.current) dialogRef.current?.close();
+  };
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="case-dialog"
+      aria-labelledby={titleId}
+      onClose={onClose}
+      onClick={handleBackdropClick}
+    >
+      <div className="project-dialog__panel">
+        <div className="project-dialog__bar">
+          <p className="project-dialog__bar-label">
+            Project <span aria-hidden="true">/</span> <span>{project.title}</span>
+          </p>
+          <button
+            ref={closeRef}
+            type="button"
+            className="icon-button project-dialog__close"
+            onClick={() => dialogRef.current?.close()}
+            aria-label="Close project"
+          >
+            <Icon name="close" size={20} />
+          </button>
+        </div>
+
+        <div className="project-dialog__scroll" ref={scrollRef}>
+          <article className="project">
+            <header className="project__hero">
+              <p className="project__topline">
+                <span>{project.categories.join(' · ')}</span>
+                <span>{project.period}</span>
+              </p>
+              <h2 id={titleId} className="project__title">
+                {project.title}
+              </h2>
+              <p className="project__summary">{project.summary}</p>
+            </header>
+
+            <figure className="project__cover">
+              <ProjectDiagram
+                name={project.diagram}
+                label={`Schematic illustration for ${project.title}`}
+              />
+              <figcaption>Method sketch based on the project summary.</figcaption>
+            </figure>
+
+            <div className="project__layout">
+              <div className="project__main">
+                <section className="project-section" aria-labelledby={workId}>
+                  <p className="project-section__label">What I did</p>
+                  <h3 id={workId}>Contributions and methods</h3>
+                  <ul className="project__bullets">
+                    {project.contributions.map((contribution) => (
+                      <li key={contribution}>{contribution}</li>
+                    ))}
+                  </ul>
+                </section>
+
+                {project.metrics.length > 0 && (
+                  <section className="project-section" aria-labelledby={numbersId}>
+                    <p className="project-section__label">Numbers from the work</p>
+                    <h3 id={numbersId}>Results and scope</h3>
+                    <div className="project__metrics">
+                      {project.metrics.map((metric) => (
+                        <div className="project__metric" key={metric.label}>
+                          <strong>{metric.value}</strong>
+                          <span>{metric.label}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                )}
+              </div>
+
+              <aside className="project__aside" aria-label="Project details and links">
+                {project.stack.length > 0 && (
+                  <div className="project__panel">
+                    <h3>Stack</h3>
+                    <ul className="tags">
+                      {project.stack.map((item) => (
+                        <li key={item} className="tag">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                <div className="project__panel">
+                  <h3>Focus areas</h3>
+                  <ul className="project__focus">
+                    {project.focus.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="project__panel">
+                  <h3>Project links</h3>
+                  <div className="project-links">
+                    <ProjectLinkSlot
+                      icon="code"
+                      label="GitHub repository"
+                      href={project.repoUrl}
+                      pendingText="Repository link to be added"
+                    />
+                    <ProjectLinkSlot
+                      icon="folder"
+                      label="Project files"
+                      href={project.filesUrl}
+                      pendingText="Files link to be added"
+                    />
+                  </div>
+                </div>
+              </aside>
+            </div>
+
+            <footer className="project__next">
+              <p className="eyebrow">Next project</p>
+              <button
+                type="button"
+                className="project__next-button"
+                onClick={() => onNavigate(nextProject.slug)}
+                aria-label={`Open next project: ${nextProject.title}`}
+              >
+                <span className="project__next-text">
+                  <span className="project__next-title">{nextProject.title}</span>
+                  <span className="project__next-meta">{nextProject.period}</span>
+                </span>
+                <span className="arrow-circle" aria-hidden="true">
+                  <Icon name="arrow-right" size={20} />
+                </span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </dialog>
+  );
+}
