@@ -104,7 +104,7 @@ export function Work({ onOpenProject }: { onOpenProject: (slug: string) => void 
               Systems that sense, link, and <em>decide.</em>
             </>
           }
-          intro="Three developed projects and six research topics, drawn from the CV. Open any plate for methods, results, and project links."
+          intro="Open any plate for methods, results, and project links."
         />
 
         <div className="work__toolbar">
@@ -145,10 +145,14 @@ export function Work({ onOpenProject }: { onOpenProject: (slug: string) => void 
           })}
         </div>
 
-        <p className="work__note">
+       
+    {/* 
+      <p className="work__note">
           Project pages include a slot for the GitHub repository and a slot for files, ready for
           links when they are available.
-        </p>
+        </p> 
+    */}
+        
       </div>
     </section>
   );
