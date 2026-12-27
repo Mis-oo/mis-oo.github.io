@@ -56,7 +56,7 @@ export const profile = {
   websiteUrl: 'https://mis-oo.github.io/',
   /** Add the GitHub profile URL here. Leave empty to show the "to add" slot. */
   githubUrl: '',
-  availability: 'Open to remote and international opportunities',
+  availability: 'Feel free to contact me :)',
   availabilityDetail:
     'Internships, fellowships, and scholarships in STEM and engineering.',
   interests: [
@@ -109,13 +109,13 @@ export const filters: Filter[] = [
 
 export const tickerItems = [
   'Python',
-  'MATLAB / Simulink',
+  'MATLAB',
+  'Simulink',
   'VHDL',
   'KiCAD',
   'Proteus',
   'YOLOv8n',
-  'LoRa 433 MHz',
-  'Raspberry Pi 4',
+  'LoRa',
   'Supabase',
   'Vivado',
 ];
@@ -171,7 +171,7 @@ export const projects: Project[] = [
       'Embedded Systems',
     ],
     metrics: [
-      { value: '0.699', label: 'mAP@50 for smoke detection' },
+      { value: '0.699', label: 'mAP@50 on YOLO v8n' },
       { value: '5–6 s', label: 'alert time per event' },
       { value: '3.14 km²', label: 'area covered by rotating camera' },
       { value: '1,000 m', label: 'LoRa link tested' },
@@ -353,7 +353,7 @@ export const achievements = [
   },
   {
     year: '2021',
-    title: 'Batch Topper, Grade 12 (+2)',
+    title: 'Batch Topper, Grade 11 (+2)',
     detail: 'Chelsea International Academy.',
   },
 ] as const;
@@ -364,16 +364,15 @@ export const experience = [
     role: 'Organizer and Volunteer',
     org: 'ICT Foundation Nepal (IFN)',
     highlights: [
-      'Volunteered and helped organize conferences and events hosted by ICT Foundation Nepal, including ICT Award (2025), Digital Nepal Conclave (2025 & 2026), Digital Karnali Conclave (2025), and Digital Leadership Dialogue (2026).',
-      'Covered themes including innovation, digital transformation, digital literacy, and digital governance.',
+      'Volunteered and helped organize conferences and events hosted by ICT Foundation Nepal, including ICT Award (2025 & 2026), Digital Nepal Conclave (2025 & 2026), Digital Karnali Conclave (2025), and Digital Leadership Dialogue (2026).',
       'Volunteered at the IEEE International Conference on ICT and Photonics (ICTP 2026) through IFN — created digital media and projections for the conference, gave technical support to speakers, and managed a team of four volunteers.',
     ],
     tags: [
-      'ICT Award 2025',
+      'ICT Award 2025 & 2026',
+      'IEEE ICTP 2026',
       'Digital Nepal Conclave 2025 & 2026',
       'Digital Karnali Conclave 2025',
       'Digital Leadership Dialogue 2026',
-      'IEEE ICTP 2026',
     ],
   },
   {
