@@ -3,14 +3,14 @@ import type { CSSProperties } from 'react';
 
 import { navItems, profile } from '../data/portfolio';
 import { useBodyScrollLock } from '../hooks/usePortfolio';
-import type { Theme } from '../hooks/usePortfolio';
+import type { Theme, ThemeOrigin } from '../hooks/usePortfolio';
 import { Icon } from './Icon';
 import { ThemeToggle } from './ThemeToggle';
 
 interface MobileMenuProps {
   onClose: (restoreFocus?: boolean) => void;
   theme: Theme;
-  onToggleTheme: () => void;
+  onToggleTheme: (origin: ThemeOrigin) => void;
 }
 
 const FOCUSABLE =

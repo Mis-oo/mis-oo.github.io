@@ -26,6 +26,11 @@
   background: rgba(4, 17, 19, 0.74);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
+  animation: dialog-backdrop-in 0.34s ease-out both;
+}
+
+.case-dialog.is-closing::backdrop {
+  animation: dialog-backdrop-out 0.24s ease-in both;
 }
 
 .project-dialog__panel {
@@ -38,17 +43,51 @@
   border-radius: 16px;
   background: var(--bg-paper);
   box-shadow: 0 42px 100px -32px rgba(0, 0, 0, 0.62);
-  animation: dialog-in 0.36s var(--ease-out) both;
+  animation: project-panel-in 0.44s var(--ease-out) both;
 }
 
-@keyframes dialog-in {
+.case-dialog.is-closing .project-dialog__panel {
+  pointer-events: none;
+  animation: project-panel-out 0.24s cubic-bezier(0.4, 0, 0.8, 1) both;
+}
+
+@keyframes dialog-backdrop-in {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-backdrop-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes project-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.975);
   }
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes project-panel-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
   }
 }
 
@@ -96,6 +135,38 @@
   width: 100%;
   max-width: 960px;
   margin-inline: auto;
+}
+
+/* Content settles in a short stagger when the dialog opens or changes project. */
+.project > * {
+  animation: project-reveal 0.5s var(--ease-out) both;
+}
+
+.project > :nth-child(1) {
+  animation-delay: 50ms;
+}
+
+.project > :nth-child(2) {
+  animation-delay: 90ms;
+}
+
+.project > :nth-child(3) {
+  animation-delay: 130ms;
+}
+
+.project > :nth-child(4) {
+  animation-delay: 170ms;
+}
+
+@keyframes project-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .project__topline {
@@ -593,7 +664,11 @@ a.project-link:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-dialog__panel {
+  .project-dialog__panel,
+  .case-dialog.is-closing .project-dialog__panel,
+  .case-dialog::backdrop,
+  .case-dialog.is-closing::backdrop,
+  .project > * {
     animation: none !important;
   }
 }

@@ -1,9 +1,11 @@
+import type { MouseEvent } from 'react';
+
 import { Icon } from './Icon';
-import type { Theme } from '../hooks/usePortfolio';
+import type { Theme, ThemeOrigin } from '../hooks/usePortfolio';
 
 interface ThemeToggleProps {
   theme: Theme;
-  onToggle: () => void;
+  onToggle: (origin: ThemeOrigin) => void;
   withLabel?: boolean;
   className?: string;
 }
@@ -11,11 +13,16 @@ interface ThemeToggleProps {
 export function ThemeToggle({ theme, onToggle, withLabel = false, className = '' }: ThemeToggleProps) {
   const nextLabel = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
 
+  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    onToggle({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+  };
+
   return (
     <button
       type="button"
       className={`theme-toggle ${withLabel ? 'theme-toggle--labeled' : ''} ${className}`.trim()}
-      onClick={onToggle}
+      onClick={handleClick}
       aria-label={withLabel ? undefined : nextLabel}
       title={withLabel ? undefined : nextLabel}
     >

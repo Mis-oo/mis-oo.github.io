@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 
 import { navItems, profile } from '../data/portfolio';
-import type { Theme } from '../hooks/usePortfolio';
+import type { Theme, ThemeOrigin } from '../hooks/usePortfolio';
 import { Icon } from './Icon';
 import { ThemeToggle } from './ThemeToggle';
 
 interface HeaderProps {
   theme: Theme;
-  onToggleTheme: () => void;
+  onToggleTheme: (origin: ThemeOrigin) => void;
   activeSection: string;
   menuOpen: boolean;
   onOpenMenu: () => void;

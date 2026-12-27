@@ -1,11 +1,29 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
+import { flushSync } from 'react-dom';
 
 /* -------------------------------------------------------------------------- */
 /*  Theme                                                                     */
 /* -------------------------------------------------------------------------- */
 
 export type Theme = 'light' | 'dark';
+
+export interface ThemeOrigin {
+  x: number;
+  y: number;
+}
+
+interface ViewTransitionLike {
+  finished: Promise<void>;
+}
+
+type DocumentWithTransitions = Document & {
+  startViewTransition?: (update: () => void) => ViewTransitionLike;
+};
+
+function prefersReducedMotion(): boolean {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
 
 function readTheme(): Theme {
   if (typeof document === 'undefined') return 'light';
@@ -14,6 +32,8 @@ function readTheme(): Theme {
 
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(readTheme);
+  const transitionCounter = useRef(0);
+  const fallbackTimer = useRef<number | null>(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -30,7 +50,78 @@ export function useTheme() {
     }
   }, [theme]);
 
-  const toggleTheme = () => setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
+  useEffect(
+    () => () => {
+      if (fallbackTimer.current) window.clearTimeout(fallbackTimer.current);
+      const root = document.documentElement;
+      delete root.dataset.themeTransition;
+      delete root.dataset.themeSwitching;
+      root.style.removeProperty('--theme-x');
+      root.style.removeProperty('--theme-y');
+      root.style.removeProperty('--theme-r');
+    },
+    [],
+  );
+
+  const toggleTheme = useCallback(
+    (origin?: ThemeOrigin) => {
+      const next: Theme = theme === 'dark' ? 'light' : 'dark';
+      const root = document.documentElement;
+
+      const apply = () => {
+        root.dataset.theme = next;
+        root.style.colorScheme = next;
+        flushSync(() => setTheme(next));
+      };
+
+      if (prefersReducedMotion()) {
+        apply();
+        return;
+      }
+
+      const viewDocument = document as DocumentWithTransitions;
+      const startViewTransition = viewDocument.startViewTransition;
+
+      if (typeof startViewTransition === 'function') {
+        // Reveal the new theme as a slow circle that grows from the toggle.
+        const x = origin?.x ?? window.innerWidth / 2;
+        const y = origin?.y ?? 0;
+        const radius = Math.hypot(
+          Math.max(x, window.innerWidth - x),
+          Math.max(y, window.innerHeight - y),
+        );
+        const runId = ++transitionCounter.current;
+
+        root.dataset.themeTransition = '';
+        root.style.setProperty('--theme-x', `${x.toFixed(1)}px`);
+        root.style.setProperty('--theme-y', `${y.toFixed(1)}px`);
+        root.style.setProperty('--theme-r', `${Math.ceil(radius)}px`);
+
+        const transition = startViewTransition.call(viewDocument, apply);
+
+        const cleanup = () => {
+          if (transitionCounter.current !== runId) return;
+          delete root.dataset.themeTransition;
+          root.style.removeProperty('--theme-x');
+          root.style.removeProperty('--theme-y');
+          root.style.removeProperty('--theme-r');
+        };
+
+        transition.finished.then(cleanup, cleanup);
+        return;
+      }
+
+      // Older browsers: blend the colors with CSS transitions for a moment.
+      if (fallbackTimer.current) window.clearTimeout(fallbackTimer.current);
+      root.dataset.themeSwitching = '';
+      apply();
+      fallbackTimer.current = window.setTimeout(() => {
+        delete root.dataset.themeSwitching;
+        fallbackTimer.current = null;
+      }, 760);
+    },
+    [theme],
+  );
 
   return { theme, toggleTheme };
 }

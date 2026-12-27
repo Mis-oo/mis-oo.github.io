@@ -139,14 +139,20 @@
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--bg);
-  transition: border-color 0.25s ease, transform 0.3s var(--ease-out),
-    box-shadow 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.25s ease, transform 0.25s var(--ease-out),
+    box-shadow 0.25s ease;
 }
 
 .project-card:hover {
   border-color: var(--line-strong);
   box-shadow: 0 24px 48px -34px rgba(8, 30, 33, 0.45);
   transform: translateY(-3px);
+}
+
+.project-card:active {
+  transform: translateY(-1px) scale(0.988);
+  transition-duration: 0.1s;
 }
 
 .project-card__plate {
@@ -314,7 +320,8 @@
   height: 29px;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease,
+    transform 0.25s var(--ease-out);
 }
 
 .project-card:hover .project-card__open {
@@ -325,6 +332,11 @@
   border-color: var(--accent);
   background: var(--accent);
   color: var(--accent-contrast);
+  transform: translate(1px, -1px);
+}
+
+.project-card:active .project-card__open-icon {
+  transform: scale(0.92);
 }
 
 .work__note {

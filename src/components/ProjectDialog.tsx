@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import type { MouseEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { AnimationEvent, MouseEvent } from 'react';
 
 import { projects } from '../data/portfolio';
 import type { Project } from '../data/portfolio';
@@ -54,6 +54,9 @@ export function ProjectDialog({ project, onClose, onNavigate }: ProjectDialogPro
   const dialogRef = useRef<HTMLDialogElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const [closing, setClosing] = useState(false);
+  const closingRef = useRef(false);
+  const closeTimerRef = useRef<number | null>(null);
 
   const index = projects.findIndex((item) => item.slug === project.slug);
   const nextProject = projects[(index + 1) % projects.length];
@@ -61,7 +64,7 @@ export function ProjectDialog({ project, onClose, onNavigate }: ProjectDialogPro
   const workId = `project-work-${project.slug}`;
   const numbersId = `project-numbers-${project.slug}`;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
@@ -80,19 +83,59 @@ export function ProjectDialog({ project, onClose, onNavigate }: ProjectDialogPro
     closeRef.current?.focus();
   }, [project.slug]);
 
+  useEffect(
+    () => () => {
+      if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    },
+    [],
+  );
+
+  const finishClose = useCallback(() => {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    const dialog = dialogRef.current;
+    if (dialog?.open) dialog.close();
+  }, []);
+
+  const requestClose = useCallback(() => {
+    if (closingRef.current) return;
+    closingRef.current = true;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finishClose();
+      return;
+    }
+
+    setClosing(true);
+    // Safety net in case the exit animation does not fire.
+    closeTimerRef.current = window.setTimeout(finishClose, 320);
+  }, [finishClose]);
+
+  const handlePanelAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {
+    if (!closingRef.current) return;
+    if (event.target !== event.currentTarget) return;
+    if (event.animationName === 'project-panel-out') finishClose();
+  };
+
   const handleBackdropClick = (event: MouseEvent<HTMLDialogElement>) => {
-    if (event.target === dialogRef.current) dialogRef.current?.close();
+    if (event.target === dialogRef.current) requestClose();
   };
 
   return (
     <dialog
       ref={dialogRef}
-      className="case-dialog"
+      className={`case-dialog ${closing ? 'is-closing' : ''}`.trim()}
       aria-labelledby={titleId}
       onClose={onClose}
+      onCancel={(event) => {
+        event.preventDefault();
+        requestClose();
+      }}
       onClick={handleBackdropClick}
     >
-      <div className="project-dialog__panel">
+      <div className="project-dialog__panel" onAnimationEnd={handlePanelAnimationEnd}>
         <div className="project-dialog__bar">
           <p className="project-dialog__bar-label">
             Project <span aria-hidden="true">/</span> <span>{project.title}</span>
@@ -101,7 +144,7 @@ export function ProjectDialog({ project, onClose, onNavigate }: ProjectDialogPro
             ref={closeRef}
             type="button"
             className="icon-button project-dialog__close"
-            onClick={() => dialogRef.current?.close()}
+            onClick={requestClose}
             aria-label="Close project"
           >
             <Icon name="close" size={20} />
@@ -109,7 +152,7 @@ export function ProjectDialog({ project, onClose, onNavigate }: ProjectDialogPro
         </div>
 
         <div className="project-dialog__scroll" ref={scrollRef}>
-          <article className="project">
+          <article className="project" key={project.slug}>
             <header className="project__hero">
               <p className="project__topline">
                 <span>{project.categories.join(' · ')}</span>
