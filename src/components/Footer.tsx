@@ -89,7 +89,7 @@ export function Footer() {
 
         <div className="footer__bottom">
           <p>© {year} {profile.name}. Engineering portfolio.</p>
-          <p className="footer__credit">Content from CV · Last updated {profile.updated}</p>
+          <p className="footer__credit">Last updated {profile.updated}</p>
           <a className="footer__back" href="#top">
             Back to top
             <span className="footer__back-icon" aria-hidden="true">
