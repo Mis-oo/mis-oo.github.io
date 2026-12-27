@@ -395,21 +395,7 @@
   gap: clamp(36px, 5vw, 72px);
 }
 
-.hero__kicker {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.67rem;
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: 0.035em;
-}
-
 .hero__title {
-  margin-top: clamp(18px, 2.2vw, 28px);
   font-family: var(--font-display);
   font-size: clamp(4rem, 9vw, 8.4rem);
   font-weight: 600;
@@ -538,67 +524,100 @@
 
 .scope__grid path {
   fill: none;
-  stroke: rgba(239, 246, 243, 0.09);
+  stroke: rgba(239, 246, 243, 0.07);
   stroke-width: 1;
 }
 
-.scope__threshold {
+.scope__link {
   fill: none;
-  stroke: var(--ink-amber);
-  stroke-width: 1.2;
-  stroke-dasharray: 4 6;
-  opacity: 0.65;
+  stroke: rgba(239, 246, 243, 0.2);
+  stroke-width: 1.4;
 }
 
-.scope__trace {
+.scope__flow {
   fill: none;
   stroke: var(--ink-accent);
-  stroke-width: 2.6;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 2 10;
+  animation: scope-flow 1.4s linear infinite;
+}
+
+.scope__flow--2 {
+  animation-delay: 0.7s;
+}
+
+.scope__arrow {
+  fill: none;
+  stroke: var(--ink-accent);
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: 700;
-  stroke-dashoffset: 700;
-  animation: scope-trace 1.7s var(--ease-out) 0.25s forwards;
 }
 
-.scope__marker {
-  fill: none;
-  stroke: var(--ink-amber);
+.scope__node {
+  fill: var(--ink-bg-soft);
+  stroke: rgba(119, 217, 204, 0.45);
   stroke-width: 1.2;
-  stroke-dasharray: 3 5;
-  opacity: 0.85;
 }
 
-.scope__dot {
+.scope__node--alert {
+  stroke: rgba(240, 180, 94, 0.55);
+}
+
+.scope__icon {
+  fill: none;
+  stroke: var(--ink-accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scope__icon-fill {
+  fill: var(--ink-accent);
+  stroke: none;
+}
+
+.scope__alert {
   fill: var(--ink-amber);
-  animation: scope-dot 0.5s ease-out 1.4s both;
+  stroke: var(--ink-bg);
+  stroke-width: 2.5;
+  animation: scope-pulse 2.2s ease-in-out infinite;
 }
 
-.scope__label {
+.scope__phase {
+  fill: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+}
+
+.scope__name {
   fill: var(--ink-text);
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.025em;
+  font-size: 13px;
+  font-weight: 500;
 }
 
-.scope__label--muted {
+.scope__detail {
   fill: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
 }
 
-@keyframes scope-trace {
+@keyframes scope-flow {
   to {
-    stroke-dashoffset: 0;
+    stroke-dashoffset: -24;
   }
 }
 
-@keyframes scope-dot {
-  from {
-    opacity: 0;
-    transform: scale(0.5);
-  }
-  to {
+@keyframes scope-pulse {
+  0%,
+  100% {
     opacity: 1;
-    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
   }
 }
 
@@ -1053,14 +1072,12 @@
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .scope__trace {
-    stroke-dashoffset: 0 !important;
+  .scope__flow {
     animation: none !important;
   }
 
-  .scope__dot {
+  .scope__alert {
     opacity: 1 !important;
-    transform: none !important;
     animation: none !important;
   }
 
