@@ -36,8 +36,8 @@ export function About() {
               and international internships, fellowships, and scholarships in STEM and engineering.
             </p>
             <p>
-              I am based in {profile.location}. Outside coursework, I help run technology
-              conferences with ICT Foundation Nepal and produce video and audio for DoEEE at
+              I am based in {profile.location}. Outside coursework, I have helped organize
+              tech conferences with ICT Foundation Nepal and produce video and audio for DoEEE at
               Kathmandu University.
             </p>
 
