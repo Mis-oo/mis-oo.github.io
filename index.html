@@ -52,7 +52,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" crossorigin="use-credentials" />
 
-    <!-- Apply the saved or system theme before first paint. -->
+    <!-- Apply the saved theme and motion setting before first paint. -->
     <script>
       (function () {
         try {
@@ -66,6 +66,13 @@
           document.documentElement.dataset.theme = theme;
         } catch (error) {
           document.documentElement.dataset.theme = 'light';
+        }
+        try {
+          if (localStorage.getItem('motion') === 'off') {
+            document.documentElement.dataset.motion = 'off';
+          }
+        } catch (error) {
+          // Storage unavailable: motion stays on.
         }
       })();
     </script>
@@ -132,8 +139,8 @@
         ]
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-Bv_eqEmB.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/style-1vn6iY0J.css">
+    <script type="module" crossorigin src="/assets/index-DETOBBDQ.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/style-CUc9Zpc0.css">
   </head>
   <body>
     <div id="root"></div>
