@@ -29,6 +29,10 @@ filesUrl: 'https://github.com/your-username/your-repo/tree/main/files',
 
 When a URL is present, the project page shows an external link. When it is empty, the page shows a dashed placeholder with “Repository link to be added” or “Files link to be added”.
 
+## Project reports
+
+Each project has one PDF report at `public/reports/<slug>/report.pdf`. The `reportUrl` and `reportLabel` fields in `src/data/portfolio.ts` point to it. The **Open report** button in a project dialog opens a full-screen viewer. On small touch screens the PDF opens directly, because mobile browsers do not show PDFs inside an iframe well.
+
 ## Run locally
 
 Requires Node 20.19+ or 22.12+.

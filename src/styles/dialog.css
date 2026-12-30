@@ -662,3 +662,315 @@ a.project-link:hover {
     padding: 15px 14px 15px 16px;
   }
 }
+/* ==========================================================================
+   Report button and full-screen report viewer
+   ========================================================================== */
+
+.project__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.report-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 16px 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  text-align: left;
+  transition: background-color 0.22s ease, transform 0.25s var(--ease-out),
+    box-shadow 0.25s ease;
+}
+
+.report-button:hover {
+  background: var(--btn-bg-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -16px rgba(0, 0, 0, 0.55);
+}
+
+.report-button:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.report-button__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--btn-text) 14%, transparent);
+  flex: none;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.report-button:hover .report-button__icon {
+  transform: scale(1.06);
+}
+
+.report-button__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.25;
+}
+
+.report-button__text strong {
+  font-size: 0.92rem;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+}
+
+.report-button__text span {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.02em;
+  opacity: 0.75;
+}
+
+.report-button > svg:last-child {
+  margin-left: 4px;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.report-button:hover > svg:last-child {
+  transform: translateX(3px);
+}
+
+.report-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--ink-bg);
+  color: var(--ink-text);
+  overflow: hidden;
+}
+
+.report-viewer[open] {
+  display: block;
+}
+
+.report-viewer::backdrop {
+  background: rgba(4, 17, 19, 0.8);
+}
+
+.report-viewer__panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--ink-bg);
+  animation: report-viewer-in 0.34s var(--ease-out) both;
+  will-change: transform, opacity;
+}
+
+.report-viewer.is-closing .report-viewer__panel {
+  pointer-events: none;
+  animation: report-viewer-out 0.2s cubic-bezier(0.4, 0, 0.8, 1) both;
+}
+
+@keyframes report-viewer-in {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes report-viewer-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+.report-viewer__bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 62px;
+  padding: 10px 14px 10px 22px;
+  border-bottom: 1px solid var(--ink-line);
+  background: var(--ink-bg-soft);
+}
+
+.report-viewer__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.report-viewer__eyebrow {
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+}
+
+.report-viewer__eyebrow span {
+  color: var(--ink-line);
+}
+
+.report-viewer__title {
+  overflow: hidden;
+  color: var(--ink-text);
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.6vw, 1.12rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.report-viewer__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.report-viewer__action,
+.report-viewer__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--ink-line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-text);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.report-viewer__action:hover,
+.report-viewer__close:hover {
+  border-color: var(--ink-text);
+  background: var(--ink-text);
+  color: var(--ink-bg);
+}
+
+.report-viewer__close {
+  width: 40px;
+  padding: 0;
+}
+
+.report-viewer__body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #2c3638;
+}
+
+.report-viewer__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #f4f6f5;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.report-viewer__frame.is-loaded {
+  opacity: 1;
+}
+
+.report-viewer__loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 24px;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.report-viewer.is-loaded .report-viewer__loader {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.report-viewer__spinner {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--ink-line);
+  border-top-color: var(--ink-accent);
+  border-radius: 50%;
+  animation: report-spin 0.8s linear infinite;
+}
+
+@keyframes report-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.report-viewer__loader-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.report-viewer__loader-text span {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.report-viewer__loader-text strong {
+  color: var(--ink-text);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .report-viewer__bar {
+    padding-left: 16px;
+  }
+
+  .report-viewer__action-label {
+    display: none;
+  }
+
+  .report-viewer__action {
+    width: 40px;
+    padding: 0;
+  }
+}

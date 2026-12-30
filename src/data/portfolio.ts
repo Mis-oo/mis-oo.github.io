@@ -38,6 +38,10 @@ export interface Project {
   repoUrl: string;
   /** Add the project files or folder URL here. Leave empty to show the "to add" slot. */
   filesUrl: string;
+  /** Path to the project report PDF in public/reports/<slug>/report.pdf. */
+  reportUrl: string;
+  /** Short label shown with the report button, for example "Final report". */
+  reportLabel: string;
 }
 
 export const profile = {
@@ -149,6 +153,8 @@ export const projects: Project[] = [
     featured: true,
     repoUrl: '',
     filesUrl: '',
+    reportUrl: '/reports/pmu/report.pdf',
+    reportLabel: 'Proposal',
   },
   {
     slug: 'wildfire',
@@ -180,6 +186,8 @@ export const projects: Project[] = [
     featured: true,
     repoUrl: '',
     filesUrl: '',
+    reportUrl: '/reports/wildfire/report.pdf',
+    reportLabel: 'Final report',
   },
   {
     slug: 'timer-555',
@@ -210,6 +218,8 @@ export const projects: Project[] = [
     featured: true,
     repoUrl: '',
     filesUrl: '',
+    reportUrl: '/reports/timer-555/report.pdf',
+    reportLabel: 'Final report',
   },
   {
     slug: 'vibrational-analysis',
@@ -228,6 +238,8 @@ export const projects: Project[] = [
     featured: false,
     repoUrl: '',
     filesUrl: '',
+    reportUrl: '/reports/vibrational-analysis/report.pdf',
+    reportLabel: 'Concept paper',
   },
   {
     slug: 'fuel-injection',
@@ -246,6 +258,8 @@ export const projects: Project[] = [
     featured: false,
     repoUrl: '',
     filesUrl: '',
+    reportUrl: '/reports/fuel-injection/report.pdf',
+    reportLabel: 'Final report',
   },
   {
     slug: 'optical-wavelength-coding',
@@ -264,6 +278,8 @@ export const projects: Project[] = [
     featured: false,
     repoUrl: '',
     filesUrl: '',
+    reportUrl: '/reports/optical-wavelength-coding/report.pdf',
+    reportLabel: 'Report',
   },
   {
     slug: 'opgw-case-study',
@@ -282,6 +298,8 @@ export const projects: Project[] = [
     featured: false,
     repoUrl: '',
     filesUrl: '',
+    reportUrl: '/reports/opgw-case-study/report.pdf',
+    reportLabel: 'Report',
   },
   {
     slug: 'multi-intensity-lamp',
@@ -300,6 +318,8 @@ export const projects: Project[] = [
     featured: false,
     repoUrl: '',
     filesUrl: '',
+    reportUrl: '/reports/multi-intensity-lamp/report.pdf',
+    reportLabel: 'Proposal',
   },
   {
     slug: 'combination-lock',
@@ -318,6 +338,8 @@ export const projects: Project[] = [
     featured: false,
     repoUrl: '',
     filesUrl: '',
+    reportUrl: '/reports/combination-lock/report.pdf',
+    reportLabel: 'Final report',
   },
 ];
 

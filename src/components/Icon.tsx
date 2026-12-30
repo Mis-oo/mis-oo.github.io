@@ -18,7 +18,9 @@ export type IconName =
   | 'folder'
   | 'code'
   | 'phone'
-  | 'globe';
+  | 'globe'
+  | 'download'
+  | 'file-text';
 
 type IconProps = Omit<SVGProps<SVGSVGElement>, 'name'> & {
   name: IconName;
@@ -78,6 +80,13 @@ export function Icon({ name, size = 20, ...props }: IconProps) {
       {name === 'code' && <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" />}
       {name === 'phone' && (
         <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" />
+      )}
+      {name === 'download' && <path d="M12 4v11m-4-4 4 4 4-4M5 19h14" />}
+      {name === 'file-text' && (
+        <>
+          <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" />
+          <path d="M14 3v5h5M9 13h6M9 17h6" />
+        </>
       )}
       {name === 'globe' && (
         <>
