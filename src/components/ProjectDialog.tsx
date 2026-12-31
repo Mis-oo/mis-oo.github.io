@@ -68,6 +68,7 @@ export function ProjectDialog({ project, onClose, onNavigate }: ProjectDialogPro
   const titleId = `project-title-${project.slug}`;
   const workId = `project-work-${project.slug}`;
   const numbersId = `project-numbers-${project.slug}`;
+  const galleryId = `project-gallery-${project.slug}`;
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
@@ -224,19 +225,11 @@ export function ProjectDialog({ project, onClose, onNavigate }: ProjectDialogPro
               </header>
 
               <figure className="project__cover">
-                {project.images.length > 0 ? (
-                  <ProjectCarousel images={project.images} label={project.title} />
-                ) : (
-                  <ProjectDiagram
-                    name={project.diagram}
-                    label={`Schematic illustration for ${project.title}`}
-                  />
-                )}
-                <figcaption>
-                  {project.images.length > 0
-                    ? 'Figures extracted from the project report.'
-                    : 'Method sketch based on the project report.'}
-                </figcaption>
+                <ProjectDiagram
+                  name={project.diagram}
+                  label={`Schematic illustration for ${project.title}`}
+                />
+                <figcaption>Method sketch based on the project report.</figcaption>
               </figure>
 
               <div className="project__layout">
@@ -309,6 +302,19 @@ export function ProjectDialog({ project, onClose, onNavigate }: ProjectDialogPro
                   </div>
                 </aside>
               </div>
+
+              {project.images.length > 0 && (
+                <section className="project-gallery" aria-labelledby={galleryId}>
+                  <p className="project-section__label">From the report</p>
+                  <h3 id={galleryId} className="project-gallery__title">
+                    Figures and results
+                  </h3>
+                  <figure className="project-gallery__frame">
+                    <ProjectCarousel images={project.images} label={project.title} />
+                    <figcaption>Figures extracted from the project report.</figcaption>
+                  </figure>
+                </section>
+              )}
 
               <footer className="project__next">
                 <p className="eyebrow">Next project</p>

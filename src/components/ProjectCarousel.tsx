@@ -7,8 +7,6 @@ import { Icon } from './Icon';
 interface ProjectCarouselProps {
   images: ProjectImage[];
   label: string;
-  /** Card only: open the project when the image is tapped without dragging. */
-  onOpen?: () => void;
 }
 
 interface Gesture {
@@ -18,7 +16,7 @@ interface Gesture {
   axis: 'x' | 'y' | null;
 }
 
-export function ProjectCarousel({ images, label, onOpen }: ProjectCarouselProps) {
+export function ProjectCarousel({ images, label }: ProjectCarouselProps) {
   const [index, setIndex] = useState(0);
   const [drag, setDrag] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -85,10 +83,7 @@ export function ProjectCarousel({ images, label, onOpen }: ProjectCarouselProps)
         else if (drag >= threshold) goTo(clampedIndex - 1);
       }
       setDrag(0);
-      return;
     }
-
-    if (!cancelled && active.axis === null && onOpen) onOpen();
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {

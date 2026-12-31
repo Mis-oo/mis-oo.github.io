@@ -157,7 +157,6 @@
 
 .project-card__plate {
   position: relative;
-  z-index: 3;
   border-bottom: 1px solid var(--line);
   background: var(--surface);
 }
@@ -181,7 +180,7 @@
 .project-carousel__stage {
   position: relative;
   overflow: hidden;
-  background: #f3f7f5;
+  background: #fff;
   touch-action: pan-y;
 }
 
@@ -329,17 +328,6 @@
 .project-carousel__arrow:disabled {
   opacity: 0;
   pointer-events: none;
-}
-
-.project-card__plate .project-carousel__stage {
-  aspect-ratio: 16 / 10;
-}
-
-@media (hover: hover) {
-  .project-card:hover .project-carousel__arrow,
-  .project-card:focus-within .project-carousel__arrow {
-    opacity: 1;
-  }
 }
 
 @media (hover: none) {

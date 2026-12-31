@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { filters, projects } from '../data/portfolio';
 import type { Filter, Project } from '../data/portfolio';
 import { Icon } from './Icon';
-import { ProjectCarousel } from './ProjectCarousel';
 import { ProjectDiagram } from './ProjectDiagram';
 import { SectionHeading } from './SectionHeading';
 
@@ -25,18 +24,10 @@ function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
   return (
     <article className={`project-card ${project.featured ? 'project-card--featured' : ''}`.trim()}>
       <div className="project-card__plate">
-        {project.images.length > 0 ? (
-          <ProjectCarousel
-            images={project.images}
-            label={project.title}
-            onOpen={() => onOpen(project.slug)}
-          />
-        ) : (
-          <ProjectDiagram
-            name={project.diagram}
-            label={`Schematic illustration for ${project.title}`}
-          />
-        )}
+        <ProjectDiagram
+          name={project.diagram}
+          label={`Schematic illustration for ${project.title}`}
+        />
       </div>
 
       <div className="project-card__body">

@@ -31,7 +31,7 @@ When a URL is present, the project page shows an external link. When it is empty
 
 ## Project reports
 
-Each project has one PDF report at `public/reports/<slug>/report.pdf`. The `reportUrl` and `reportLabel` fields in `src/data/portfolio.ts` point to it. Each project also has 2–5 figures extracted from its report at `public/projects/<slug>/`, listed in the `images` field of each project. The cards and the project dialog show these in a manual carousel: drag or swipe, use the dots, the arrows, or the arrow keys. The **Open report** button in a project dialog opens a full-screen viewer. On small touch screens the PDF opens directly, because mobile browsers do not show PDFs inside an iframe well.
+Each project has one PDF report at `public/reports/<slug>/report.pdf`. The `reportUrl` and `reportLabel` fields in `src/data/portfolio.ts` point to it. Each project also has 2–5 figures extracted from its report at `public/projects/<slug>/`, listed in the `images` field of each project. The project cards show the schematic sketch. The dialog shows the same sketch first, and a manual carousel of the report figures further down the page: drag or swipe, use the dots, the arrows, or the arrow keys. The **Open report** button in a project dialog opens a full-screen viewer. On small touch screens the PDF opens directly, because mobile browsers do not show PDFs inside an iframe well.
 
 ## Run locally
 
