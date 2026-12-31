@@ -22,6 +22,11 @@ export interface Metric {
   label: string;
 }
 
+export interface ProjectImage {
+  src: string;
+  alt: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -33,6 +38,8 @@ export interface Project {
   focus: string[];
   metrics: Metric[];
   diagram: DiagramName;
+  /** Figures extracted from the project report, in report order. */
+  images: ProjectImage[];
   featured: boolean;
   /** Add the repository URL here. Leave empty to show the "to add" slot. */
   repoUrl: string;
@@ -150,6 +157,16 @@ export const projects: Project[] = [
       { value: '3-phase', label: 'voltage and current analysis' },
     ],
     diagram: 'pmu',
+    images: [
+      {
+        src: '/projects/pmu/01-phasor-diagram.jpg',
+        alt: 'Phasor diagram of a sinusoidal waveform with a rotating phasor and a time-domain sine wave',
+      },
+      {
+        src: '/projects/pmu/02-block-diagram.png',
+        alt: 'Block diagram of the PMU: transducers, signal conditioning, ADC, phase calculator, GPS and display output',
+      },
+    ],
     featured: true,
     repoUrl: '',
     filesUrl: '',
@@ -183,6 +200,28 @@ export const projects: Project[] = [
       { value: '1,000 m', label: 'LoRa link tested' },
     ],
     diagram: 'wildfire',
+    images: [
+      {
+        src: '/projects/wildfire/01-block-diagram.png',
+        alt: 'Block diagram: substation camera and microcontroller with a LoRa link to the main station, powered by a solar panel and battery',
+      },
+      {
+        src: '/projects/wildfire/02-system-architecture.png',
+        alt: 'System architecture: a rotating camera at the substation covers 3.141 square kilometres, with a 4500 m link to the main station',
+      },
+      {
+        src: '/projects/wildfire/03-working-flow-diagram.png',
+        alt: 'Working flow diagram from camera capture and image processing to smoke detection, LoRa transmission, database and dashboard update',
+      },
+      {
+        src: '/projects/wildfire/04-yolo-detection.jpg',
+        alt: 'Output image from the YOLOv8n model showing a smoke detection with confidence 0.36',
+      },
+      {
+        src: '/projects/wildfire/05-station-hardware.jpg',
+        alt: 'Hardware setup for communication between the two stations',
+      },
+    ],
     featured: true,
     repoUrl: '',
     filesUrl: '',
@@ -215,6 +254,28 @@ export const projects: Project[] = [
       { value: 'NE555', label: 'rebuilt from discrete components' },
     ],
     diagram: 'timer',
+    images: [
+      {
+        src: '/projects/timer-555/01-block-diagram.png',
+        alt: 'Block diagram of the project: capacitor charging, voltage divider, comparators, RS flip-flop, output stage and H-bridge',
+      },
+      {
+        src: '/projects/timer-555/02-circuit-simulation.png',
+        alt: 'Circuit simulation of the project with comparators and a MOSFET output stage',
+      },
+      {
+        src: '/projects/timer-555/03-breadboard-model.jpg',
+        alt: 'Breadboard model of the 555 timer circuit',
+      },
+      {
+        src: '/projects/timer-555/04-pcb-layout.jpg',
+        alt: 'PCB layout of the main circuit',
+      },
+      {
+        src: '/projects/timer-555/05-duty-cycle-comparison.jpg',
+        alt: 'Comparison of model and actual circuit duty cycle',
+      },
+    ],
     featured: true,
     repoUrl: '',
     filesUrl: '',
@@ -235,6 +296,24 @@ export const projects: Project[] = [
     focus: ['Digital Signal Processing'],
     metrics: [],
     diagram: 'vibration',
+    images: [
+      {
+        src: '/projects/vibrational-analysis/01-block-diagram.png',
+        alt: 'Block diagram of the project: apply force, data acquisition, FFT algorithm, cross-correlation and anomaly detection',
+      },
+      {
+        src: '/projects/vibrational-analysis/02-healthy-spectrum.png',
+        alt: 'Fast Fourier transform of the healthy block, with a dominant peak near 90 Hz',
+      },
+      {
+        src: '/projects/vibrational-analysis/03-damaged-spectrum.png',
+        alt: 'Fast Fourier transform of the damaged block, with peaks shifted to about 80 Hz, 110 Hz and 180 Hz',
+      },
+      {
+        src: '/projects/vibrational-analysis/04-cross-correlation.png',
+        alt: 'Cross-correlation between the healthy and damaged block spectra',
+      },
+    ],
     featured: false,
     repoUrl: '',
     filesUrl: '',
@@ -255,6 +334,28 @@ export const projects: Project[] = [
     focus: ['Control Systems Engineering'],
     metrics: [],
     diagram: 'control',
+    images: [
+      {
+        src: '/projects/fuel-injection/01-closed-loop-system.jpg',
+        alt: 'Fuel injection closed-loop system with ECU, injector, spark plug, piston, oxygen sensors and exhaust valve',
+      },
+      {
+        src: '/projects/fuel-injection/02-control-system-diagram.png',
+        alt: 'Control system diagram: reference lambda, ECU, fuel injectors, engine and lambda sensor feedback',
+      },
+      {
+        src: '/projects/fuel-injection/03-injector-timing.png',
+        alt: 'Injector timing lag and output fuel rate plot',
+      },
+      {
+        src: '/projects/fuel-injection/04-time-response.png',
+        alt: 'Closed-loop time response of the fuel injection system',
+      },
+      {
+        src: '/projects/fuel-injection/05-bode-plot.png',
+        alt: 'Bode plot of the open-loop and closed-loop fuel injection system',
+      },
+    ],
     featured: false,
     repoUrl: '',
     filesUrl: '',
@@ -275,6 +376,24 @@ export const projects: Project[] = [
     focus: ['Optical Fiber'],
     metrics: [{ value: '600%', label: 'proposed capacity increase' }],
     diagram: 'optical',
+    images: [
+      {
+        src: '/projects/optical-wavelength-coding/01-multicore-fiber-cable.jpg',
+        alt: 'Multicore optical fiber cable',
+      },
+      {
+        src: '/projects/optical-wavelength-coding/02-wavelength-bands.png',
+        alt: 'Wavelength bands from O-band to L-band with their centre wavelengths',
+      },
+      {
+        src: '/projects/optical-wavelength-coding/03-dichroic-beam-combiner.png',
+        alt: 'Example of a dichroic beam combiner for multiplexing and demultiplexing',
+      },
+      {
+        src: '/projects/optical-wavelength-coding/04-system-architecture.png',
+        alt: 'System architecture diagram with transmitters, wavelength multiplexer, demultiplexer and receivers',
+      },
+    ],
     featured: false,
     repoUrl: '',
     filesUrl: '',
@@ -295,6 +414,16 @@ export const projects: Project[] = [
     focus: ['Optical Fiber', 'Power Systems'],
     metrics: [],
     diagram: 'opgw',
+    images: [
+      {
+        src: '/projects/opgw-case-study/01-system-parameters.png',
+        alt: 'System parameters table for the 400 kV OPGW link',
+      },
+      {
+        src: '/projects/opgw-case-study/02-link-budget.png',
+        alt: 'Link budget calculation table with a total path loss of 24.30 dB',
+      },
+    ],
     featured: false,
     repoUrl: '',
     filesUrl: '',
@@ -315,6 +444,16 @@ export const projects: Project[] = [
     focus: ['FPGA Digital Design'],
     metrics: [],
     diagram: 'fpga',
+    images: [
+      {
+        src: '/projects/multi-intensity-lamp/01-block-diagram.png',
+        alt: 'Block diagram: push buttons, debouncing logic, FPGA finite state machine, PWM generator and LED',
+      },
+      {
+        src: '/projects/multi-intensity-lamp/02-state-machine-diagram.png',
+        alt: 'State machine diagram with five states from off to 100 percent brightness',
+      },
+    ],
     featured: false,
     repoUrl: '',
     filesUrl: '',
@@ -335,6 +474,28 @@ export const projects: Project[] = [
     focus: ['Digital Logic System'],
     metrics: [],
     diagram: 'lock',
+    images: [
+      {
+        src: '/projects/combination-lock/01-block-diagram.png',
+        alt: 'Block diagram: input from buttons, 555 timer, 4017 decade counter and signal output',
+      },
+      {
+        src: '/projects/combination-lock/02-signal-timing.png',
+        alt: 'Signals created by the buttons, 555 timer and 4017 counter, shown as an oscilloscope view',
+      },
+      {
+        src: '/projects/combination-lock/03-proteus-simulation.png',
+        alt: 'Circuit simulation done in Proteus with the 555 timer, CD4017 and relay',
+      },
+      {
+        src: '/projects/combination-lock/04-pcb-layout.png',
+        alt: 'PCB layout',
+      },
+      {
+        src: '/projects/combination-lock/05-final-look.jpg',
+        alt: 'Final look of the combination lock door setup',
+      },
+    ],
     featured: false,
     repoUrl: '',
     filesUrl: '',

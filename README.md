@@ -1,6 +1,6 @@
 # Mison Gautam — Engineering Portfolio
 
-A single-page engineering portfolio rebuilt from Mison Gautam’s CV (last updated December 6, 2026). Built with **React 19, TypeScript, and Vite 8**. All project and experience content comes from the CV; the project drawings are schematic illustrations of the methods described in the CV and the project reports.
+A single-page engineering portfolio rebuilt from Mison Gautam’s CV (last updated December 6, 2026). Built with **React 19, TypeScript, and Vite 8**. All project and experience content comes from the CV. The project galleries use figures extracted from the project reports, in report order. The hand-drawn schematic illustrations of the methods are kept as a fallback when a project has no report figures.
 
 ## What is included
 
@@ -31,7 +31,7 @@ When a URL is present, the project page shows an external link. When it is empty
 
 ## Project reports
 
-Each project has one PDF report at `public/reports/<slug>/report.pdf`. The `reportUrl` and `reportLabel` fields in `src/data/portfolio.ts` point to it. The **Open report** button in a project dialog opens a full-screen viewer. On small touch screens the PDF opens directly, because mobile browsers do not show PDFs inside an iframe well.
+Each project has one PDF report at `public/reports/<slug>/report.pdf`. The `reportUrl` and `reportLabel` fields in `src/data/portfolio.ts` point to it. Each project also has 2–5 figures extracted from its report at `public/projects/<slug>/`, listed in the `images` field of each project. The cards and the project dialog show these in a manual carousel: drag or swipe, use the dots, the arrows, or the arrow keys. The **Open report** button in a project dialog opens a full-screen viewer. On small touch screens the PDF opens directly, because mobile browsers do not show PDFs inside an iframe well.
 
 ## Run locally
 

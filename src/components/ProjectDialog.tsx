@@ -4,6 +4,7 @@ import type { AnimationEvent, MouseEvent } from 'react';
 import { projects } from '../data/portfolio';
 import type { Project } from '../data/portfolio';
 import { Icon } from './Icon';
+import { ProjectCarousel } from './ProjectCarousel';
 import { ProjectDiagram } from './ProjectDiagram';
 import { opensPdfDirectly, preloadReport, ReportViewer } from './ReportViewer';
 
@@ -223,11 +224,19 @@ export function ProjectDialog({ project, onClose, onNavigate }: ProjectDialogPro
               </header>
 
               <figure className="project__cover">
-                <ProjectDiagram
-                  name={project.diagram}
-                  label={`Schematic illustration for ${project.title}`}
-                />
-                <figcaption>Method sketch based on the project report.</figcaption>
+                {project.images.length > 0 ? (
+                  <ProjectCarousel images={project.images} label={project.title} />
+                ) : (
+                  <ProjectDiagram
+                    name={project.diagram}
+                    label={`Schematic illustration for ${project.title}`}
+                  />
+                )}
+                <figcaption>
+                  {project.images.length > 0
+                    ? 'Figures extracted from the project report.'
+                    : 'Method sketch based on the project report.'}
+                </figcaption>
               </figure>
 
               <div className="project__layout">
