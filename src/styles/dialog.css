@@ -591,6 +591,20 @@ a.project-link:hover {
   stroke-linejoin: round;
 }
 
+.diagram .d-bar {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.diagram .d-bar--accent {
+  stroke: var(--accent);
+}
+
+.diagram .d-bar--amber {
+  stroke: var(--amber);
+}
+
 .diagram .d-accent-fill {
   fill: var(--accent);
 }

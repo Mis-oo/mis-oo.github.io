@@ -227,7 +227,7 @@ export function ProjectDialog({ project, onClose, onNavigate }: ProjectDialogPro
                   name={project.diagram}
                   label={`Schematic illustration for ${project.title}`}
                 />
-                <figcaption>Method sketch based on the project summary.</figcaption>
+                <figcaption>Method sketch based on the project report.</figcaption>
               </figure>
 
               <div className="project__layout">

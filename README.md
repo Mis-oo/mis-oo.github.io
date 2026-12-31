@@ -1,6 +1,6 @@
 # Mison Gautam — Engineering Portfolio
 
-A single-page engineering portfolio rebuilt from Mison Gautam’s CV (last updated December 6, 2026). Built with **React 19, TypeScript, and Vite 8**. All project and experience content comes from the CV; the project drawings are schematic illustrations of the methods described there.
+A single-page engineering portfolio rebuilt from Mison Gautam’s CV (last updated December 6, 2026). Built with **React 19, TypeScript, and Vite 8**. All project and experience content comes from the CV; the project drawings are schematic illustrations of the methods described in the CV and the project reports.
 
 ## What is included
 
